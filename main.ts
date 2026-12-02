@@ -12,5 +12,9 @@ Warm Nutella melting into crisp toast, grassy olive oil in the swirls, salt crys
 3. Drizzle 1 tsp extra-virgin olive oil over the top.
 4. Scatter a pinch of flaky sea salt and eat at once.`;
 
+if (recipe.length < 1 || recipe.length > 600) {
+  throw new Error(`recipe must be 1-600 chars, got ${recipe.length}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", recipe, "utf8");
